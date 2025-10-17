@@ -1,0 +1,18 @@
+{
+  builderVersion: ^0.9.1,
+  id: template,
+  notes: platform notes,
+  version: v0.1.0,
+  license: UNLICENSED,
+  options: {
+    "unitsCheck": true
+  },
+  importModule: {
+    type: heta,
+    source: index.heta
+  },
+  export: [
+    { format: SBML, version: L2V4, filepath: sbml_one_compartment_pkpd, filename: sbml_one_compartment_pkpd },
+    { format: Julia },
+  ]
+}

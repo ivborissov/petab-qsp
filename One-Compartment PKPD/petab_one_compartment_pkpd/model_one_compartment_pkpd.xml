@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<sbml 
+  xmlns="http://www.sbml.org/sbml/level2/version4" 
+  xmlns:xhtml="http://www.w3.org/1999/xhtml" 
+  level="2" version="4"
+  >
+  <model
+    id="nameless" 
+    metaid="nameless"
+    >
+    
+
+  
+    <listOfCompartments>
+      <compartment
+        id="comp1"
+        constant="false"
+        size="1"
+        metaid="comp1"
+        >
+      </compartment>
+    </listOfCompartments>
+  
+    <listOfSpecies>
+      <species
+        id="S1"
+        compartment="comp1"
+        constant="false"
+        boundaryCondition="false"
+        hasOnlySubstanceUnits="false"
+        initialConcentration="0"
+        metaid="S1"
+        >
+      </species>
+    </listOfSpecies>
+  
+    <listOfParameters>
+      <parameter
+        id="C"
+        constant="false"
+        metaid="C"
+        >
+      </parameter>
+      <parameter
+        id="PD"
+        constant="false"
+        metaid="PD"
+        >
+      </parameter>
+      <parameter
+        id="kel"
+        constant="true"
+        value="0.1"
+        metaid="kel"
+        >
+      </parameter>
+      <parameter
+        id="dose"
+        constant="true"
+        value="1"
+        metaid="dose"
+        >
+      </parameter>
+      <parameter
+        id="Emax"
+        constant="true"
+        value="1"
+        metaid="Emax"
+        >
+      </parameter>
+      <parameter
+        id="EC50"
+        constant="true"
+        value="0.83"
+        metaid="EC50"
+        >
+      </parameter>
+      <parameter
+        id="h"
+        constant="true"
+        value="1"
+        metaid="h"
+        >
+      </parameter>
+    </listOfParameters>
+  
+<!-- BEGIN RULES -->
+  <listOfRules>
+    <assignmentRule
+      variable="C"
+      metaid="C::ode_"
+      >
+      <math xmlns="http://www.w3.org/1998/Math/MathML"><apply><divide/><ci>S1</ci><ci>comp1</ci></apply></math>
+    </assignmentRule>
+    <assignmentRule
+      variable="PD"
+      metaid="PD::ode_"
+      >
+      <math xmlns="http://www.w3.org/1998/Math/MathML"><apply><divide/><apply><times/><ci>Emax</ci><apply><power/><ci>C</ci><ci>h</ci></apply></apply><apply><plus/><apply><power/><ci>EC50</ci><ci>h</ci></apply><apply><power/><ci>C</ci><ci>h</ci></apply></apply></apply></math>
+    </assignmentRule>
+  
+  </listOfRules>
+<!-- BEGIN RULES -->
+  
+    <listOfReactions>
+      <reaction
+        id="vel"
+        reversible="false"
+        fast="false"
+        metaid="vel"
+        >
+        <listOfReactants>
+          <speciesReference species="S1" stoichiometry="1"/>
+        </listOfReactants>
+        <listOfProducts>
+        </listOfProducts>
+        <listOfModifiers>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML"><apply><times/><ci>kel</ci><ci>S1</ci></apply></math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  
+    <listOfEvents>
+      <event
+        id="dose_sw1"
+        metaid="dose_sw1"
+        >
+        <trigger>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <geq/>
+              <csymbol definitionURL="http://www.sbml.org/sbml/symbols/time">t</csymbol>
+              <cn>0</cn>
+            </apply>
+          </math>
+        </trigger>
+        <listOfEventAssignments>
+          
+          <eventAssignment
+            variable="S1"
+            metaid="S1::dose_sw1">
+            <math xmlns="http://www.w3.org/1998/Math/MathML"><apply><plus/><ci>S1</ci><ci>dose</ci></apply></math>
+          </eventAssignment>
+          
+        </listOfEventAssignments>
+      </event>
+    </listOfEvents>
+  
+  
+  </model>
+</sbml>

@@ -1,0 +1,11 @@
+format_version: 1
+parameter_file: parameters_one_compartment_pkpd.tsv
+problems:
+- condition_files:
+  - conditions_one_compartment_pkpd.tsv
+  measurement_files:
+  - measurements_one_compartment_pkpd.tsv
+  observable_files:
+  - observables_one_compartment_pkpd.tsv
+  sbml_files:
+  - model_one_compartment_pkpd.xml

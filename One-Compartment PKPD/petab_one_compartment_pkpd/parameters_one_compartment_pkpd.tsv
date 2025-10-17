@@ -1,0 +1,4 @@
+parameterId	parameterName	parameterScale	lowerBound	upperBound	nominalValue	estimate
+kel	kel	log10	1E-05	100000	0.1	1
+Emax	Emax	log10	1E-05	100000	1	1
+EC50	EC51	log10	1E-05	100000	0.83	1

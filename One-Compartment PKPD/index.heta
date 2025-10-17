@@ -1,0 +1,23 @@
+/* PK part */
+
+comp1 @Compartment .= 1.0;
+kel @Const = 0.1;
+dose @Const = 1.0;
+
+S1 @Species {amount: true, compartment: comp1, output: false} .= 0;
+vel @Reaction {actors: S1=>} := kel * S1;
+
+dose_sw1 @TimeSwitcher {
+    start: 0,
+    period: 12
+};
+S1 [dose_sw1]= S1 + dose;
+
+/* PD part */
+
+Emax @Const = 1.0;
+EC50 @Const = 0.83;
+h @Const = 1.0;
+
+C @Record {output: true} := S1 / comp1;
+PD @Record {output: true} := Emax * (C)^h / (EC50^h + (C)^h);

@@ -1,0 +1,11 @@
+observableId	preequilibrationConditionId	simulationConditionId	measurement	time	observableParameters	noiseParameters	datasetId
+C		model1_data1	3.038398164	5			model1_data1_C
+C		model1_data1	2.916672037	20			model1_data1_C
+C		model1_data1	5.863095156	50			model1_data1_C
+C		model1_data1	3.221418932	80			model1_data1_C
+C		model1_data1	4.804827848	100			model1_data1_C
+PD		model1_data1	0.789128421	5			model1_data1_PD
+PD		model1_data1	0.770094563	20			model1_data1_PD
+PD		model1_data1	0.890109365	50			model1_data1_PD
+PD		model1_data1	0.799853471	80			model1_data1_PD
+PD		model1_data1	0.871785562	100			model1_data1_PD
